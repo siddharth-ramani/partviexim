@@ -5,6 +5,7 @@ if(str_contains($path,'..')){http_response_code(404);exit;}
 $file=$root.$path;
 if(preg_match('~^/products/([a-z0-9]+(?:-[a-z0-9]+)*)$~',$path,$match)){$file=$root.'/product.php';$_GET['slug']=$match[1];}
 if(preg_match('~^/categories/([a-z0-9]+(?:-[a-z0-9]+)*)$~',$path,$match)){$file=$root.'/category.php';$_GET['slug']=$match[1];}
+if(preg_match('~^/blogs/([a-z0-9]+(?:-[a-z0-9]+)*)$~',$path,$match)){$file=$root.'/blog.php';$_GET['slug']=$match[1];}
 if($path==='/robots.txt')$file=$root.'/robots.php';
 if($path==='/sitemap.xml')$file=$root.'/sitemap.php';
 if(is_dir($file))$file.='/index.php';

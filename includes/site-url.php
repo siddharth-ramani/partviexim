@@ -7,7 +7,7 @@ function seo_base(): string {
     if(!$parts||!in_array(strtolower($parts['scheme']??''),['http','https'],true)||empty($parts['host'])||isset($parts['query'])||isset($parts['fragment'])||isset($parts['user'])||isset($parts['pass']))throw new RuntimeException('PARTHVI_SITE_URL must be an absolute website URL without credentials, query or fragment.');
     return $base.'/';
 }
-function seo_public_paths(): array { return ['', 'about','products','certificates','contact','privacy-policy','terms-and-conditions']; }
+function seo_public_paths(): array { return ['', 'about','products','certificates','contact','blogs','privacy-policy','terms-and-conditions']; }
 function seo_is_preview(): bool {
     $host=strtolower(parse_url('http://'.($_SERVER['HTTP_HOST']??''),PHP_URL_HOST)??'');
     $canonical=strtolower(parse_url(seo_base(),PHP_URL_HOST)??'');

@@ -57,14 +57,14 @@ Require all denied
 RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.php(?:[?\s]) [NC]
 RewriteRule ^index\.php$ /%1 [R=301,L]
 
-RewriteCond %{THE_REQUEST} \s/+(.*/)?(about|products|certificates|contact|privacy-policy|terms-and-conditions)\.php(?:[?\s]) [NC]
-RewriteRule ^(about|products|certificates|contact|privacy-policy|terms-and-conditions)\.php$ /%1%2 [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+(.*/)?(about|products|certificates|contact|blogs|privacy-policy|terms-and-conditions)\.php(?:[?\s]) [NC]
+RewriteRule ^(about|products|certificates|contact|blogs|privacy-policy|terms-and-conditions)\.php$ /%1%2 [R=301,L]
 
 # Use one canonical URL per page, without a trailing slash.
 RewriteCond %{REQUEST_URI} ^(.*/)index/?$
 RewriteRule ^index/?$ %1 [R=301,L]
-RewriteCond %{REQUEST_URI} ^(.*/)(about|products|certificates|contact|privacy-policy|terms-and-conditions)/$
-RewriteRule ^(about|products|certificates|contact|privacy-policy|terms-and-conditions)/$ %1%2 [R=301,L]
+RewriteCond %{REQUEST_URI} ^(.*/)(about|products|certificates|contact|blogs|privacy-policy|terms-and-conditions)/$
+RewriteRule ^(about|products|certificates|contact|blogs|privacy-policy|terms-and-conditions)/$ %1%2 [R=301,L]
 
 # Serve public pages internally; leave images, PDFs, CSS and other files alone.
 RewriteCond %{REQUEST_URI} ^(.*/products/[a-z0-9-]+)/$
@@ -72,13 +72,19 @@ RewriteRule ^products/([a-z0-9]+(?:-[a-z0-9]+)*)/$ %1 [R=301,L]
 RewriteCond %{REQUEST_URI} ^(.*/)products/[a-z0-9-]+$
 RewriteRule ^products/([a-z0-9]+(?:-[a-z0-9]+)*)$ %1product.php?slug=$1 [L]
 RewriteCond %{REQUEST_URI} ^(.*/)[^/]+$
-RewriteRule ^(about|products|certificates|contact|privacy-policy|terms-and-conditions)$ %1$1.php [L]
+RewriteRule ^(about|products|certificates|contact|blogs|privacy-policy|terms-and-conditions)$ %1$1.php [L]
 
 # Canonical category landing pages; single-product categories redirect in PHP.
 RewriteCond %{REQUEST_URI} ^(.*/categories/[a-z0-9-]+)/$
 RewriteRule ^categories/([a-z0-9]+(?:-[a-z0-9]+)*)/$ %1 [R=301,L]
 RewriteCond %{REQUEST_URI} ^(.*/)categories/[a-z0-9-]+$
 RewriteRule ^categories/([a-z0-9]+(?:-[a-z0-9]+)*)$ %1category.php?slug=$1 [L]
+
+# Editorial articles use clean, permanent URLs.
+RewriteCond %{REQUEST_URI} ^(.*/blogs/[a-z0-9-]+)/$
+RewriteRule ^blogs/([a-z0-9]+(?:-[a-z0-9]+)*)/$ %1 [R=301,L]
+RewriteCond %{REQUEST_URI} ^(.*/)blogs/[a-z0-9-]+$
+RewriteRule ^blogs/([a-z0-9]+(?:-[a-z0-9]+)*)$ %1blog.php?slug=$1 [L]
 
 # Missing pages keep their requested URL and return HTTP 404.
 RewriteCond %{REQUEST_FILENAME} !-f

@@ -41,6 +41,10 @@ function media_generate(string $source): void {
     imagedestroy($input); imagedestroy($output);
 }
 function media_srcset(string $source): string {
+    if(str_starts_with($source,'assets/images/client-2026/')&&str_ends_with($source,'.webp')){
+        $small=substr($source,0,-5).'-520.webp';$size=@getimagesize(__DIR__.'/../'.$source);
+        if($size&&is_file(__DIR__.'/../'.$small))return $small.' 520w, '.media_url($source).' '.$size[0].'w';
+    }
     $base=media_variant($source);if(!$base)return '';
     $responsive=preg_replace('/\.webp$/','-520.webp',$base);
     if(!is_file(__DIR__.'/../'.$responsive))return '';

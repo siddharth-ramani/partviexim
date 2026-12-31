@@ -33,7 +33,7 @@ function save_admin_action(string $section,array $user):void {
         cms_activity($data['title'].' page updated');admin_redirect('index.php?section=pages&slug='.urlencode($slug),'Page content saved.');
     }
     if($action==='record'||$action==='delete_record'){
-        $type=post_text('type',30,true);if(!in_array($type,['products','categories','certificates','values','benefits'],true))throw new RuntimeException('Invalid content type.');
+        $type=post_text('type',30,true);if(!in_array($type,['products','categories','blogs','certificates','values','benefits'],true))throw new RuntimeException('Invalid content type.');
         $id=(int)($_POST['id']??0);$old=null;
         if($id){$q=$db->prepare('SELECT * FROM records WHERE id=? AND type=?');$q->execute([$id,$type]);$old=$q->fetch();if(!$old)throw new RuntimeException('Item not found.');}
         $version=(int)($_POST['version']??0);
@@ -57,6 +57,7 @@ function save_admin_action(string $section,array $user):void {
             foreach(cms_lines(post_text('specifications')) as $line){$pair=explode(':',$line,2);if(count($pair)!==2||trim($pair[0])===''||trim($pair[1])==='')throw new RuntimeException('Complete both the specification name and value, or remove the empty row.');$data['specifications'][trim($pair[0])]=trim($pair[1]);}
             $path=cms_upload('image','image');if($path){$data['image']=$path;$d=getimagesize(__DIR__.'/../'.$path);$data['imageWidth']=$d[0];$data['imageHeight']=$d[1];}
             if(empty($data['image']))throw new RuntimeException('Please upload a product image.');
+            $data['gallery']=$data['gallery']??[];for($j=0;$j<5;$j++){if(isset($_POST['remove_gallery_'.$j]))unset($data['gallery'][$j]);$photo=cms_upload('gallery_'.$j,'image');if($photo)$data['gallery'][$j]=$photo;}$data['gallery']=array_values($data['gallery']);
          }elseif($type==='categories'){
             $data['name']=post_text('name',150,true);$data['description']=post_text('description',3000);
             foreach(cms_records('categories',false) as $r)if((int)$r['id']!==$id&&mb_strtolower($r['data']['name'])===mb_strtolower($data['name']))throw new RuntimeException('A category already has this name.');
@@ -66,6 +67,15 @@ function save_admin_action(string $section,array $user):void {
             if($old){$oldData=json_decode($old['data'],true);if(!empty($oldData['slug'])&&$oldData['slug']!==$data['slug'])$data['previous_slugs']=array_values(array_unique(array_merge($data['previous_slugs']??[],[$oldData['slug']])));$data['previous_slugs']=array_values(array_filter($data['previous_slugs']??[],fn($slug)=>$slug!==$data['slug']));}
             foreach(['heading','intro','buying_notes','seo_title','seo_description'] as $key)$data[$key]=post_text($key,$key==='buying_notes'?12000:3000);
             $path=cms_upload('image','image');if($path)$data['image']=$path;$data['image']=$data['image']??'';
+         }elseif($type==='blogs'){
+            foreach(['title','slug','label','excerpt','text'] as $key)$data[$key]=post_text($key,$key==='text'?50000:2000,true);
+            foreach(['image_alt','seo_title','seo_description'] as $key)$data[$key]=post_text($key,2000);
+            if(!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/',$data['slug'])||strlen($data['slug'])>100)throw new RuntimeException('Use lowercase letters, numbers and hyphens for the article URL.');
+            foreach(cms_records('blogs',false) as $record)if((int)$record['id']!==$id&&(($record['data']['slug']??'')===$data['slug']||in_array($data['slug'],$record['data']['previous_slugs']??[],true)))throw new RuntimeException('Another article already uses that URL.');
+            if($old){$before=json_decode($old['data'],true);if($before['slug']!==$data['slug'])$data['previous_slugs']=array_values(array_unique(array_merge($data['previous_slugs']??[],[$before['slug']])));$data['previous_slugs']=array_values(array_filter($data['previous_slugs']??[],fn($slug)=>$slug!==$data['slug']));}
+            $photo=cms_upload('image','image');if($photo)$data['image']=$photo;
+            if(empty($data['image']))throw new RuntimeException('Please upload an article cover image.');
+            if(isset($_POST['published'])&&empty($data['published_at']))$data['published_at']=gmdate('c');
         }elseif($type==='certificates'){
             foreach(['title','label','description'] as $k)$data[$k]=post_text($k,3000,true);
             $path=cms_upload('file','pdf');if($path)$data['file']=$path;

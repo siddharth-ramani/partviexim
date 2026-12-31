@@ -60,17 +60,13 @@ require_once __DIR__ . '/includes/header.php';
                     </div>
                     <div class="contact-line">
                         <strong><?= content_text('copy_8d5e4d2062', 'contact') ?></strong>
-                        <a href="mailto:<?php echo e(setting('email')); ?>"><?php echo e(setting('email')); ?></a>
+                        <a href="<?= e(site_email_link()) ?>"><?php echo e(setting('email')); ?></a><div class="email-actions"><button type="button" data-copy-email="<?= e(setting('email')) ?>" data-copied-label="<?= content_text('copy_email_success','site') ?>"><?= content_text('copy_email_label','site') ?></button><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=<?= rawurlencode(setting('email')) ?>&amp;su=<?= rawurlencode(content_value('email_subject','site')) ?>" target="_blank" rel="noopener noreferrer"><?= content_text('gmail_label','site') ?> ↗</a><span class="visually-hidden" data-email-copy-status aria-live="polite"></span></div>
                     </div>
                     <div class="contact-line">
                         <strong><?= content_text('copy_a7548a97aa', 'contact') ?></strong>
                         <span><?php echo e(setting('address')); ?></span>
                     </div>
-                    <div class="social-row">
-                        <?php if (setting('facebook')): ?><a href="<?php echo e(setting('facebook')); ?>" target="_blank" rel="noopener noreferrer">Facebook</a><?php endif; ?>
-                        <?php if (setting('instagram')): ?><a href="<?php echo e(setting('instagram')); ?>" target="_blank" rel="noopener noreferrer">Instagram</a><?php endif; ?>
-                        <?php if (setting('linkedin')): ?><a href="<?php echo e(setting('linkedin')); ?>" target="_blank" rel="noopener noreferrer">LinkedIn</a><?php endif; ?>
-                    </div>
+                    <?php site_social_links('contact-socials'); ?>
                 </div>
             </div>
         </div>

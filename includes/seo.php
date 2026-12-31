@@ -11,7 +11,7 @@ $seoSlug = $seoPath ?? $currentPage['slug'] ?? 'index';
 $canonicalUrl = seo_base() . ($seoSlug === 'index' ? '' : $seoSlug);
 $isSeoError=http_response_code()>=400;
 $seoNoIndex=!empty($noIndex)||$isSeoError||seo_is_preview();
-$socialSource=media_url(isset($productDetail)?$productDetail['image']:(isset($categoryDetail)?$categoryDetail['image']:content_value('hero_main_image','index')));
+$socialSource=media_url(isset($blogDetail)?$blogDetail['image']:(isset($productDetail)?$productDetail['image']:(isset($categoryDetail)?$categoryDetail['image']:content_value('hero_main_image','index'))));
 $socialImage=seo_absolute($socialSource);
 $socialSize=is_file(__DIR__.'/../'.$socialSource)?@getimagesize(__DIR__.'/../'.$socialSource):false;
 $organization = [
@@ -59,6 +59,14 @@ if(isset($productDetail)){
     $properties=[];foreach($productDetail['specifications']??[] as $label=>$value)$properties[]=['@type'=>'PropertyValue','name'=>$label,'value'=>$value];
     $properties[]=['@type'=>'PropertyValue','name'=>'Packaging','value'=>$productDetail['packing']];
     $structuredData['@graph'][]=['@type'=>'Product','@id'=>$productId,'name'=>$productDetail['name'],'description'=>$productDetail['description'],'image'=>$socialImage,'category'=>$productDetail['category'],'countryOfOrigin'=>['@type'=>'Country','name'=>$productDetail['origin']],'additionalProperty'=>$properties,'mainEntityOfPage'=>['@id'=>$canonicalUrl.'#webpage']];
+}
+if(isset($blogDetail)){
+    $articleId=$canonicalUrl.'#article';
+    $structuredData['@graph'][2]['mainEntity']=['@id'=>$articleId];
+    $article=['@type'=>'BlogPosting','@id'=>$articleId,'headline'=>$blogDetail['title'],'description'=>$blogDetail['excerpt'],'image'=>$socialImage,'mainEntityOfPage'=>['@id'=>$canonicalUrl.'#webpage'],'author'=>['@id'=>seo_base().'#organization'],'publisher'=>['@id'=>seo_base().'#organization']];
+    if(!empty($blogDetail['published_at']))$article['datePublished']=$blogDetail['published_at'];
+    if(!empty($blogDetail['_updated_at']))$article['dateModified']=$blogDetail['_updated_at'];
+    $structuredData['@graph'][]=$article;
 }
 ?>
     <?php if(!$isSeoError): ?><link rel="canonical" href="<?= e($canonicalUrl) ?>"><?php endif; ?>

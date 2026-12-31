@@ -461,6 +461,384 @@
       "group": "Images",
       "type": "text",
       "multiline": false
+    },
+    "banner_1_image": {
+      "label": "Banner 1: Image",
+      "value": "assets/images/client-2026/banner-spices.webp",
+      "group": "Homepage banners",
+      "type": "image",
+      "multiline": false
+    },
+    "banner_1_title": {
+      "label": "Banner 1: Title",
+      "value": "Indian spices, carefully sourced.",
+      "group": "Homepage banners",
+      "type": "text",
+      "multiline": false
+    },
+    "banner_1_link": {
+      "label": "Banner 1: Button link",
+      "value": "categories/indian-spices",
+      "group": "Homepage banners",
+      "type": "link",
+      "multiline": false
+    },
+    "banner_1_alt": {
+      "label": "Banner 1: Image description",
+      "value": "Parthvi Exim Indian spices and agricultural products export banner",
+      "group": "Homepage banners",
+      "type": "text",
+      "multiline": false
+    },
+    "banner_2_image": {
+      "label": "Banner 2: Image",
+      "value": "assets/images/client-2026/banner-dehydrated.webp",
+      "group": "Homepage banners",
+      "type": "image",
+      "multiline": false
+    },
+    "banner_2_title": {
+      "label": "Banner 2: Title",
+      "value": "Dehydrated onion & garlic.",
+      "group": "Homepage banners",
+      "type": "text",
+      "multiline": false
+    },
+    "banner_2_link": {
+      "label": "Banner 2: Button link",
+      "value": "products?group=vegetables#catalogue",
+      "group": "Homepage banners",
+      "type": "link",
+      "multiline": false
+    },
+    "banner_2_alt": {
+      "label": "Banner 2: Image description",
+      "value": "Parthvi Exim dehydrated onion and garlic export banner",
+      "group": "Homepage banners",
+      "type": "text",
+      "multiline": false
+    },
+    "banner_3_image": {
+      "label": "Banner 3: Image",
+      "value": "assets/images/client-2026/banner-herbs.webp",
+      "group": "Homepage banners",
+      "type": "image",
+      "multiline": false
+    },
+    "banner_3_title": {
+      "label": "Banner 3: Title",
+      "value": "Herbs & natural ingredients.",
+      "group": "Homepage banners",
+      "type": "text",
+      "multiline": false
+    },
+    "banner_3_link": {
+      "label": "Banner 3: Button link",
+      "value": "products?group=herbs#catalogue",
+      "group": "Homepage banners",
+      "type": "link",
+      "multiline": false
+    },
+    "banner_3_alt": {
+      "label": "Banner 3: Image description",
+      "value": "Parthvi Exim herbs and natural products export banner",
+      "group": "Homepage banners",
+      "type": "text",
+      "multiline": false
+    },
+    "banner_4_image": {
+      "label": "Banner 4: Image",
+      "value": "assets/images/client-2026/banner-peanuts.webp",
+      "group": "Homepage banners",
+      "type": "image",
+      "multiline": false
+    },
+    "banner_4_title": {
+      "label": "Banner 4: Title",
+      "value": "Indian peanuts for global buyers.",
+      "group": "Homepage banners",
+      "type": "text",
+      "multiline": false
+    },
+    "banner_4_link": {
+      "label": "Banner 4: Button link",
+      "value": "categories/peanuts",
+      "group": "Homepage banners",
+      "type": "link",
+      "multiline": false
+    },
+    "banner_4_alt": {
+      "label": "Banner 4: Image description",
+      "value": "Parthvi Exim Indian peanuts export banner",
+      "group": "Homepage banners",
+      "type": "text",
+      "multiline": false
+    },
+    "show_banners": {
+      "label": "Show homepage banners",
+      "value": "1",
+      "group": "Homepage banners",
+      "type": "toggle",
+      "multiline": false
+    },
+    "banner_button": {
+      "label": "Banner button label",
+      "value": "Explore the collection",
+      "group": "Homepage banners",
+      "type": "text",
+      "multiline": false
+    },
+    "show_families": {
+      "label": "Show four product groups",
+      "value": "1",
+      "group": "Product groups",
+      "type": "toggle",
+      "multiline": false
+    },
+    "family_1_title": {
+      "label": "Group 1: Name",
+      "value": "Spices",
+      "group": "Product groups",
+      "type": "text",
+      "multiline": false
+    },
+    "family_1_image": {
+      "label": "Group 1: Image",
+      "value": "assets/images/client-2026/cumin-seeds.webp",
+      "group": "Product groups",
+      "type": "image",
+      "multiline": false
+    },
+    "family_1_link": {
+      "label": "Group 1: Link",
+      "value": "products?group=spices#catalogue",
+      "group": "Product groups",
+      "type": "link",
+      "multiline": false
+    },
+    "family_2_title": {
+      "label": "Group 2: Name",
+      "value": "Herbs & natural powders",
+      "group": "Product groups",
+      "type": "text",
+      "multiline": false
+    },
+    "family_2_image": {
+      "label": "Group 2: Image",
+      "value": "assets/images/client-2026/moringa-powder.webp",
+      "group": "Product groups",
+      "type": "image",
+      "multiline": false
+    },
+    "family_2_link": {
+      "label": "Group 2: Link",
+      "value": "products?group=herbs#catalogue",
+      "group": "Product groups",
+      "type": "link",
+      "multiline": false
+    },
+    "family_3_title": {
+      "label": "Group 3: Name",
+      "value": "Dehydrated vegetables",
+      "group": "Product groups",
+      "type": "text",
+      "multiline": false
+    },
+    "family_3_image": {
+      "label": "Group 3: Image",
+      "value": "assets/images/client-2026/white-onion-flakes.webp",
+      "group": "Product groups",
+      "type": "image",
+      "multiline": false
+    },
+    "family_3_link": {
+      "label": "Group 3: Link",
+      "value": "products?group=vegetables#catalogue",
+      "group": "Product groups",
+      "type": "link",
+      "multiline": false
+    },
+    "family_4_title": {
+      "label": "Group 4: Name",
+      "value": "Oilseeds & peanuts",
+      "group": "Product groups",
+      "type": "text",
+      "multiline": false
+    },
+    "family_4_image": {
+      "label": "Group 4: Image",
+      "value": "assets/images/client-2026/bold-peanuts.webp",
+      "group": "Product groups",
+      "type": "image",
+      "multiline": false
+    },
+    "family_4_link": {
+      "label": "Group 4: Link",
+      "value": "products?group=oilseeds#catalogue",
+      "group": "Product groups",
+      "type": "link",
+      "multiline": false
+    },
+    "families_heading": {
+      "label": "Product group heading",
+      "value": "Good ingredients. Endless possibilities.",
+      "group": "Product groups",
+      "type": "text",
+      "multiline": false
+    },
+    "range_heading": {
+      "label": "Five-product range heading",
+      "value": "Our product range",
+      "group": "Product range",
+      "type": "text",
+      "multiline": false
+    },
+    "range_intro": {
+      "label": "Product range introduction",
+      "value": "Explore five ingredient essentials from our collection.",
+      "group": "Product range",
+      "type": "textarea",
+      "multiline": true
+    },
+    "show_range": {
+      "label": "Show five-product range",
+      "value": "1",
+      "group": "Product range",
+      "type": "toggle",
+      "multiline": false
+    },
+    "range_1_title": {
+      "label": "Range 1: Name",
+      "value": "Cumin seeds",
+      "group": "Product range",
+      "type": "text",
+      "multiline": false
+    },
+    "range_1_image": {
+      "label": "Range 1: Image",
+      "value": "assets/images/client-2026/cumin-seeds.webp",
+      "group": "Product range",
+      "type": "image",
+      "multiline": false
+    },
+    "range_1_link": {
+      "label": "Range 1: Link",
+      "value": "products/jeera-cumin-seeds",
+      "group": "Product range",
+      "type": "link",
+      "multiline": false
+    },
+    "range_2_title": {
+      "label": "Range 2: Name",
+      "value": "Psyllium husk",
+      "group": "Product range",
+      "type": "text",
+      "multiline": false
+    },
+    "range_2_image": {
+      "label": "Range 2: Image",
+      "value": "assets/images/client-2026/psyllium-husk.webp",
+      "group": "Product range",
+      "type": "image",
+      "multiline": false
+    },
+    "range_2_link": {
+      "label": "Range 2: Link",
+      "value": "products/isabgul-psyllium-husk",
+      "group": "Product range",
+      "type": "link",
+      "multiline": false
+    },
+    "range_3_title": {
+      "label": "Range 3: Name",
+      "value": "Moringa powder",
+      "group": "Product range",
+      "type": "text",
+      "multiline": false
+    },
+    "range_3_image": {
+      "label": "Range 3: Image",
+      "value": "assets/images/client-2026/moringa-powder.webp",
+      "group": "Product range",
+      "type": "image",
+      "multiline": false
+    },
+    "range_3_link": {
+      "label": "Range 3: Link",
+      "value": "products/moringa-powder",
+      "group": "Product range",
+      "type": "link",
+      "multiline": false
+    },
+    "range_4_title": {
+      "label": "Range 4: Name",
+      "value": "Peanuts",
+      "group": "Product range",
+      "type": "text",
+      "multiline": false
+    },
+    "range_4_image": {
+      "label": "Range 4: Image",
+      "value": "assets/images/client-2026/bold-peanuts.webp",
+      "group": "Product range",
+      "type": "image",
+      "multiline": false
+    },
+    "range_4_link": {
+      "label": "Range 4: Link",
+      "value": "categories/peanuts",
+      "group": "Product range",
+      "type": "link",
+      "multiline": false
+    },
+    "range_5_title": {
+      "label": "Range 5: Name",
+      "value": "Dehydrated onion",
+      "group": "Product range",
+      "type": "text",
+      "multiline": false
+    },
+    "range_5_image": {
+      "label": "Range 5: Image",
+      "value": "assets/images/client-2026/white-onion-flakes.webp",
+      "group": "Product range",
+      "type": "image",
+      "multiline": false
+    },
+    "range_5_link": {
+      "label": "Range 5: Link",
+      "value": "categories/dehydrated-white-onion",
+      "group": "Product range",
+      "type": "link",
+      "multiline": false
+    },
+    "blog_heading": {
+      "label": "Home blog heading",
+      "value": "Notes from our ingredient desk.",
+      "group": "Blogs",
+      "type": "text",
+      "multiline": false
+    },
+    "blog_intro": {
+      "label": "Home blog introduction",
+      "value": "Product guides and practical information for your next ingredient enquiry.",
+      "group": "Blogs",
+      "type": "textarea",
+      "multiline": true
+    },
+    "families_eyebrow": {
+      "label": "Product groups small heading",
+      "value": "SOURCED IN INDIA. SHARED WITH THE WORLD.",
+      "group": "Page content",
+      "type": "text",
+      "multiline": false
+    },
+    "range_eyebrow": {
+      "label": "Product range small heading",
+      "value": "FROM OUR COLLECTION",
+      "group": "Page content",
+      "type": "text",
+      "multiline": false
     }
   },
   "about": {
@@ -1239,6 +1617,27 @@
       "group": "Certificate cards",
       "type": "text",
       "multiline": false
+    },
+    "identity_label": {
+      "label": "Registration small heading",
+      "value": "BUSINESS REGISTRATION",
+      "group": "Page content",
+      "type": "text",
+      "multiline": false
+    },
+    "missing_document_copy": {
+      "label": "Missing document message",
+      "value": "Please contact our team for a copy of this registration document.",
+      "group": "Certificate documents",
+      "type": "text",
+      "multiline": false
+    },
+    "request_document_label": {
+      "label": "Request document button",
+      "value": "Request a copy",
+      "group": "Certificate documents",
+      "type": "text",
+      "multiline": false
     }
   },
   "site": {
@@ -1453,9 +1852,9 @@
       "multiline": false
     },
     "catalogue_label": {
-      "label": "Catalogue download label",
-      "value": "Download Catalogue",
-      "group": "Catalogue download",
+      "label": "Catalogue button label",
+      "value": "Download our catalogue",
+      "group": "Product catalogue",
       "type": "text",
       "multiline": false
     },
@@ -1575,6 +1974,76 @@
       "label": "Google Search Console verification token (optional)",
       "value": "",
       "group": "Search verification",
+      "type": "text",
+      "multiline": false
+    },
+    "nav_blogs": {
+      "label": "Blog navigation label",
+      "value": "Our Blogs",
+      "group": "Navigation",
+      "type": "text",
+      "multiline": false
+    },
+    "show_blogs": {
+      "label": "Show blog links and homepage section",
+      "value": "1",
+      "group": "Blogs",
+      "type": "toggle",
+      "multiline": false
+    },
+    "catalogue_heading": {
+      "label": "Catalogue banner heading",
+      "value": "Your next sourcing decision starts here.",
+      "group": "Product catalogue",
+      "type": "text",
+      "multiline": false
+    },
+    "catalogue_copy": {
+      "label": "Catalogue introduction",
+      "value": "Browse our products, specifications and packing options in one place.",
+      "group": "Product catalogue",
+      "type": "textarea",
+      "multiline": true
+    },
+    "catalogue_image": {
+      "label": "Catalogue cover image",
+      "value": "assets/images/client-2026/catalogue-cover.webp",
+      "group": "Product catalogue",
+      "type": "image",
+      "multiline": false
+    },
+    "email_subject": {
+      "label": "Email enquiry subject",
+      "value": "Product enquiry — Parthvi Exim",
+      "group": "Contact options",
+      "type": "text",
+      "multiline": false
+    },
+    "copy_email_label": {
+      "label": "Copy email button",
+      "value": "Copy email",
+      "group": "Contact options",
+      "type": "text",
+      "multiline": false
+    },
+    "copy_email_success": {
+      "label": "Copied email message",
+      "value": "Email copied",
+      "group": "Contact options",
+      "type": "text",
+      "multiline": false
+    },
+    "gmail_label": {
+      "label": "Open Gmail link",
+      "value": "Open in Gmail",
+      "group": "Contact options",
+      "type": "text",
+      "multiline": false
+    },
+    "catalogue_eyebrow": {
+      "label": "Catalogue small heading",
+      "value": "PARTHVI EXIM · PRODUCT CATALOGUE",
+      "group": "Contact options",
       "type": "text",
       "multiline": false
     }
@@ -1903,6 +2372,50 @@
       "multiline": true,
       "group": "Contact",
       "type": "textarea"
+    }
+  },
+  "blogs": {
+    "heading": {
+      "label": "Page heading",
+      "value": "Our Blogs",
+      "group": "Blog page",
+      "type": "text",
+      "multiline": false
+    },
+    "intro": {
+      "label": "Page introduction",
+      "value": "A closer look at our ingredients, product forms and sourcing conversations.",
+      "group": "Blog page",
+      "type": "textarea",
+      "multiline": true
+    },
+    "eyebrow": {
+      "label": "Small heading",
+      "value": "THE INGREDIENT JOURNAL",
+      "group": "Blog page",
+      "type": "text",
+      "multiline": false
+    },
+    "read_label": {
+      "label": "Article link label",
+      "value": "Read article",
+      "group": "Blog page",
+      "type": "text",
+      "multiline": false
+    },
+    "back_label": {
+      "label": "Back link label",
+      "value": "All articles",
+      "group": "Blog page",
+      "type": "text",
+      "multiline": false
+    },
+    "enquiry_label": {
+      "label": "Article enquiry button",
+      "value": "Discuss your ingredient requirements",
+      "group": "Page content",
+      "type": "text",
+      "multiline": false
     }
   }
 }

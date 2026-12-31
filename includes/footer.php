@@ -14,13 +14,14 @@
                 <a href="products"><?= content_text('copy_40024478c2', 'site') ?></a>
                 <?php $catalogueFile=content_value('catalogue_file','site');if(content_on('show_catalogue','site') && is_file(__DIR__.'/../'.$catalogueFile)): ?><a href="<?= e($catalogueFile) ?>" download><?= content_text('catalogue_label','site') ?> (<?= number_format(filesize(__DIR__.'/../'.$catalogueFile)/1048576,1) ?> MB)</a><?php endif; ?>
                 <a href="certificates"><?= content_text('copy_2f1c13920c', 'site') ?></a>
+                <?php if(content_on('show_blogs','site')): ?><a href="blogs"><?= content_text('nav_blogs','site') ?></a><?php endif; ?>
                 <a href="contact"><?= content_text('copy_e642947ca3', 'site') ?></a>
             </div>
             <div class="col-sm-6 col-lg-4">
                 <h3><?= content_text('copy_d4cf0af9a0', 'site') ?></h3>
                 <p><?= content_text('footer_phone','site') ?> <a class="d-inline" href="tel:<?php echo e(preg_replace('/[^+0-9]/', '', setting('phone'))); ?>"><?php echo e(setting('phone')); ?></a></p>
                 <p><?= content_text('footer_whatsapp','site') ?> <a class="d-inline" href="<?php echo e(setting('whatsapp')); ?>" target="_blank" rel="noopener noreferrer"><?php echo e(setting('phone')); ?></a></p>
-                <p><?= content_text('footer_email','site') ?> <a class="d-inline" href="mailto:<?php echo e(setting('email')); ?>"><?php echo e(setting('email')); ?></a></p>
+                <p><?= content_text('footer_email','site') ?> <a class="d-inline" href="<?= e(site_email_link()) ?>"><?php echo e(setting('email')); ?></a></p>
                 <p><?= content_text('footer_address','site') ?> <?php echo e(setting('address')); ?></p>
             </div>
         </div>

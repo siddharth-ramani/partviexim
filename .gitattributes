@@ -1,0 +1,7 @@
+# Keep uploaded and generated documents/images byte-for-byte intact in Git.
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary

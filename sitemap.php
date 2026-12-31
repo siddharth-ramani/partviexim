@@ -21,4 +21,7 @@ echo '<?xml version="1.0" encoding="UTF-8"?>'."\n";
 <?php foreach($sitemapProducts as $item):$modified=seo_modified($item,$settings,$shared); ?>
     <url><loc><?= sitemap_xml($base.'products/'.$item['slug']) ?></loc><?php if($modified): ?><lastmod><?= sitemap_xml($modified) ?></lastmod><?php endif; ?><image:image><image:loc><?= sitemap_xml($base.media_url($item['image'])) ?></image:loc></image:image></url>
 <?php endforeach; ?>
+<?php foreach(content_blog_posts() as $record):$post=$record['data'];$modified=seo_modified($post); ?>
+    <url><loc><?= sitemap_xml($base.content_blog_url($post)) ?></loc><?php if($modified): ?><lastmod><?= sitemap_xml($modified) ?></lastmod><?php endif; ?></url>
+<?php endforeach; ?>
 </urlset>

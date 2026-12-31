@@ -31,7 +31,7 @@ def check(ok,msg):
  checks+=1
 status,headers,xml=fetch('sitemap.xml',True);check(status==200 and 'application/xml' in headers.get('content-type',''),'XML sitemap response')
 ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9','image':'http://www.google.com/schemas/sitemap-image/1.1'};root=ET.fromstring(xml);urls=[x.text for x in root.findall('s:url/s:loc',ns)]
-check(len(urls)==44 and len(set(urls))==44,'Seven pages, six category landing pages and 31 unique products')
+check(len(urls)==48 and len(set(urls))==48,'Eight pages, six category landing pages, 31 products and three articles')
 check(all(u.startswith('https://parthviexim.com/') and not any(c in u for c in ['?','#']) and not u.endswith('.php') for u in urls),'Only clean canonical URLs')
 titles=set();descriptions=set()
 for url in urls:

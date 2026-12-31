@@ -1,5 +1,5 @@
 <?php
-$labels=['index'=>'Home page','about'=>'About us','products'=>'Products page','certificates'=>'Certificates page','contact'=>'Contact page','privacy-policy'=>'Privacy policy','terms-and-conditions'=>'Terms & conditions','site'=>'Shared content & appearance'];
+$labels=['index'=>'Home page','about'=>'About us','products'=>'Products page','certificates'=>'Certificates page','contact'=>'Contact page','privacy-policy'=>'Privacy policy','terms-and-conditions'=>'Terms & conditions','blogs'=>'Blog page','site'=>'Shared content & appearance'];
 $slug=is_string($_GET['slug']??null)?$_GET['slug']:'';
 if(!$slug): ?>
 <div class="notice info">Choose a page below. Open a section, edit its text or replace an image, then click <strong>Save changes</strong>. Your saved changes appear on the website immediately.</div>

@@ -71,3 +71,12 @@ function content_upgrade_brand_fields(array $fields): array {
     foreach(content_theme_defaults() as $key=>$value)$fields[$key]['value']=$value;
     return $fields;
 }
+
+function content_product_group(string $category): string {
+    if(str_contains($category,'Onion')||str_contains($category,'Garlic'))return 'vegetables';
+    if(str_contains($category,'Peanut'))return 'oilseeds';
+    if($category==='Indian Spices')return 'spices';
+    return 'herbs';
+}
+function content_blog_posts(): array { return cms_records('blogs'); }
+function content_blog_url(array $post): string { return 'blogs/'.$post['slug']; }
